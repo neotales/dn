@@ -29,6 +29,14 @@ Every public API proposal or change must pass all four review gates:
 
 Put caller-critical contracts on XML documentation at the public symbol, not only in a guide. Explain the facts the signature cannot carry: ownership, side effects, failure guarantees, cancellation, and concurrency. A complete example should use the released API and show relevant cleanup or failure handling.
 
+## Testing strategy
+
+- **Offline by default.** Local tests must not use real credential stores, daemons, or side-effectful services. Put side-effectful tests behind an explicit opt-in environment flag, such as `DN_STD_KEYRING_LIVE=1`; without opt-in, skip with a reason rather than silently passing. When opted in, fail if a required capability is missing.
+- **Isolate side effects.** Run side-effectful suites only on ephemeral infrastructure: containers, GitHub-hosted ephemeral runners (the macOS path, since macOS cannot containerize), or disposable fleet VMs. Resolve VM hosts and accounts through Atlas `eng/vars`; never hardcode hostnames or accounts here.
+- **Target the full platform matrix as runners allow:** Windows, Linux, and macOS on both x64 and arm64 (six combinations).
+- **Check semantic parity.** Rust `rs-*` libraries are the primary semantic reference for .NET ports. Bash/POSIX semantics govern only where a library implements shell behavior itself, such as `EnvExpand`. Log divergences rather than silently shipping them.
+- **Report coverage honestly.** Report passed, failed, skipped, and excluded tests separately. A green result produced by skips proves nothing.
+
 ## Documentation and agents
 
 Use [README.style.MD](README.style.MD) for package and repository READMEs. Keep public project documentation in the relevant library repository; cross-project general knowledge belongs in the shared knowledge corpus, not duplicated here.
