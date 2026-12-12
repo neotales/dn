@@ -12,7 +12,9 @@ git clone https://github.com/neotales/dn-std.git std
 
 Every child is an independent Git repository. Do not add submodules, a parent solution, or project references across child repositories. Build and test from inside the repository being changed, following its own README. Only shared root documentation and explicitly maintained templates or inventory belong in this repository; do not commit code here.
 
-The `std` checkout is `neotales/dn-std`. `clearscript`, `db`, `crypto`, `retry`, `ssh`, `gotmpl`, and `docker` are proposed family names, not claims that corresponding packages or repositories have shipped. Confirm a repository exists before cloning or documenting its API.
+The `std` checkout is `neotales/dn-std`; `crypto` is established as `neotales/dn-crypto`.
+
+`clearscript`, `db`, `retry`, `ssh`, `gotmpl`, and `docker` remain proposed family names, not claims that corresponding packages or repositories have shipped. Confirm a repository exists before cloning or documenting its API.
 
 ## Branches and commits
 

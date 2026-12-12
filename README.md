@@ -22,6 +22,12 @@ dotnet test --solution std.slnx -c Release --no-build
 
 The required SDK is `11.0.100`. Each family follows one version across its packages. Keep builds scoped to the child repository; this workspace has no parent solution or build. [REPOS.md](REPOS.md) is the inventory and package-dependency map.
 
+## Library families
+
+| Family | Checkout | State and scope |
+| --- | --- | --- |
+| Cryptography | `crypto/` | Established as `neotales/dn-crypto`: Crypto, X509, Age, KeePass, and Configuration.KeePass. OTP packages are deferred and would require `std/Secrets`. |
+
 ## Workspace boundaries
 
 This repository contains shared documentation and templates, not library implementation or automation code. Each library directory is a separate Git clone, not a submodule. Do not add a parent MSBuild solution or project references between child repositories.
