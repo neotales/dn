@@ -1,14 +1,16 @@
 # Repository inventory
 
-This list distinguishes a known repository checkout from proposed family names. It does not imply a package has been released.
+Package counts and dependencies describe planned family shape; they do not assert that every package or repository exists. These are internal package prerequisites, not a requirement to publish an upstream package first. Use local project references to develop dependent sources together; see [README.style.MD](README.style.MD).
 
-| Checkout | Repository | State |
-| --- | --- | --- |
-| `std/` | `neotales/dn-std` | Intended checkout; public availability not verified |
-| `clearscript/` | — | Proposed |
-| `db/` | — | Proposed |
-| `crypto/` | — | Proposed |
-| `retry/` | — | Proposed |
-| `ssh/` | — | Proposed |
-| `gotmpl/` | — | Proposed |
-| `docker/` | — | Proposed |
+| Repository | Packages | Internal package prerequisites | Status |
+| --- | ---: | --- | --- |
+| `dn-std` | 8 | None required | Existing repository |
+| `dn-db` | 2 | None | Planned |
+| `dn-clearscript` | 1 | None | Planned |
+| `dn-retry` | 4 | `std/Core` (existing alpha candidate; no release promise) | Planned |
+| `dn-crypto` | 7 | `std/Secrets` | Planned |
+| `dn-gotmpl` | 3 | `std` and `crypto` | Planned |
+| `dn-ssh` | 1 | `std` and `crypto` | Planned |
+| `dn-docker` | 8 | `std`, `gotmpl`, and `ssh`; HCL and OCI packages are included in this family | Planned |
+
+Only `std`, `db`, and `clearscript` require no package from another Neotales repository. The other dependencies describe package prerequisites for consumers; local project references can be used during development without waiting for package publication.
