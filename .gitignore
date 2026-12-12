@@ -1,0 +1,27 @@
+# Every child checkout is an independent repository and is ignored by default.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/README.style.MD
+!/LICENSE.md
+!/REPOS.md
+!/docs/
+!/templates/
+!/eng/
+
+# Local secrets and environment files.
+.env
+.env.*
+!.env.example
+*.token
+
+# Editor and operating-system artifacts.
+.DS_Store
+*.swp
+*.swo
+*.user
+*.suo
+bin/
+obj/
